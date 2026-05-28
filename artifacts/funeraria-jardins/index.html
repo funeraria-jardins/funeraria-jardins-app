@@ -21,5 +21,32 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function hideReplitUI() {
+        var selectors = [
+          '[id*="replit-preview"]',
+          '[id*="replit-badge"]',
+          '.replit-badge',
+          '.made-with-replit',
+          '[class*="replit"]',
+        ];
+        function remove() {
+          selectors.forEach(function(sel) {
+            document.querySelectorAll(sel).forEach(function(el) {
+              el.style.display = 'none';
+              el.style.visibility = 'hidden';
+              el.style.height = '0';
+              el.style.opacity = '0';
+              el.style.pointerEvents = 'none';
+            });
+          });
+        }
+        remove();
+        document.addEventListener('DOMContentLoaded', remove);
+        window.addEventListener('load', remove);
+        var observer = new MutationObserver(remove);
+        observer.observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
   </body>
 </html>
