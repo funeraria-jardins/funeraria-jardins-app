@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useListAssociados, getListAssociadosQueryKey, useCreateAssociado } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -14,8 +14,12 @@ import { Search, Plus } from "lucide-react";
 import { formatCPF } from "@/lib/format";
 
 export default function AssociadosList() {
+  const search = useSearch();
+  const params = new URLSearchParams(search);
+  const statusInicial = params.get("status") ?? "todos";
+
   const [busca, setBusca] = useState("");
-  const [status, setStatus] = useState<string>("todos");
+  const [status, setStatus] = useState<string>(statusInicial);
   const [plano, setPlano] = useState<string>("todos");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { toast } = useToast();

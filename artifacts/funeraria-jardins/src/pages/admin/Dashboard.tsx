@@ -20,26 +20,36 @@ export default function Dashboard() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="border-l-4 border-l-primary shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total de Associados</CardTitle>
-            <Users className="w-4 h-4 text-primary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{resumo.totalAssociados}</div>
-          </CardContent>
-        </Card>
 
-        <Card className="border-l-4 border-l-secondary shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Ativos</CardTitle>
-            <Activity className="w-4 h-4 text-secondary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{resumo.totalAtivos}</div>
-          </CardContent>
-        </Card>
+        {/* Card clicável: Total de Associados */}
+        <Link href="/admin/associados" className="block">
+          <Card className="border-l-4 border-l-primary shadow-sm hover:bg-muted/50 cursor-pointer transition-colors h-full">
+            <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Total de Associados</CardTitle>
+              <Users className="w-4 h-4 text-primary" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold"><span>{resumo.totalAssociados}</span></div>
+              <p className="text-xs text-muted-foreground mt-1">Ver todos</p>
+            </CardContent>
+          </Card>
+        </Link>
 
+        {/* Card clicável: Ativos — filtra por status=Ativo */}
+        <Link href="/admin/associados?status=Ativo" className="block">
+          <Card className="border-l-4 border-l-secondary shadow-sm hover:bg-muted/50 cursor-pointer transition-colors h-full">
+            <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Ativos</CardTitle>
+              <Activity className="w-4 h-4 text-secondary" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold"><span>{resumo.totalAtivos}</span></div>
+              <p className="text-xs text-muted-foreground mt-1">Ver associados ativos</p>
+            </CardContent>
+          </Card>
+        </Link>
+
+        {/* Card clicável: Inadimplentes */}
         <Link href="/admin/inadimplentes" className="block">
           <Card className="border-l-4 border-l-destructive shadow-sm hover:bg-muted/50 cursor-pointer transition-colors h-full">
             <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
@@ -47,7 +57,7 @@ export default function Dashboard() {
               <AlertCircle className="w-4 h-4 text-destructive" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-destructive">{resumo.totalInadimplentes}</div>
+              <div className="text-2xl font-bold text-destructive"><span>{resumo.totalInadimplentes}</span></div>
               <p className="text-xs text-muted-foreground mt-1">Ver lista completa</p>
             </CardContent>
           </Card>
@@ -59,7 +69,7 @@ export default function Dashboard() {
             <Heart className="w-4 h-4 text-accent-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{resumo.totalDependentes}</div>
+            <div className="text-2xl font-bold"><span>{resumo.totalDependentes}</span></div>
           </CardContent>
         </Card>
       </div>
@@ -71,7 +81,7 @@ export default function Dashboard() {
             <DollarSign className="w-5 h-5 opacity-80" />
           </CardHeader>
           <CardContent>
-            <div className="text-4xl font-bold">{formatCurrency(resumo.receitaMensalEstimada || 0)}</div>
+            <div className="text-4xl font-bold"><span>{formatCurrency(resumo.receitaMensalEstimada || 0)}</span></div>
             <p className="text-sm opacity-80 mt-2">Baseado nos associados ativos</p>
           </CardContent>
         </Card>

@@ -187,3 +187,14 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
 }
+
+/* Ocultar barra de preview do Replit */
+iframe[src*="replit"],
+.replit-auth-banner,
+div[class*="preview-banner"],
+div[class*="development-banner"] {
+  display: none !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
