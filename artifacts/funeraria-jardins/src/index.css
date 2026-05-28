@@ -188,12 +188,17 @@
   }
 }
 
-/* Ocultar barra de preview do Replit */
+/* Ocultar barra de preview e selo do Replit */
 iframe[src*="replit"],
 .replit-auth-banner,
 div[class*="preview-banner"],
-div[class*="development-banner"] {
+div[class*="development-banner"],
+div[id^="replit-preview"],
+#replit-badge,
+.replit-badge,
+.made-with-replit {
   display: none !important;
+  visibility: hidden !important;
   height: 0 !important;
   opacity: 0 !important;
   pointer-events: none !important;
