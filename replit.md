@@ -1,10 +1,11 @@
-# [Project name]
+# Funerária Jardins
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Sistema de gestão funerária full-stack com painel administrativo e app PWA para associados.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/api-server run dev` — API server (port 8080)
+- `pnpm --filter @workspace/funeraria-jardins run dev` — Frontend (port 18726)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -15,6 +16,7 @@ _Replace the heading above with the project's name, and this line with one sente
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
 - API: Express 5
+- Frontend: React + Vite + TailwindCSS + shadcn/ui + wouter
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
@@ -22,24 +24,45 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/api-spec/openapi.yaml` — OpenAPI spec (source of truth for all contracts)
+- `lib/db/src/schema/associados.ts` — DB schema: associados, dependentes, lancamentos_financeiros
+- `artifacts/api-server/src/routes/associados.ts` — All API route handlers
+- `artifacts/funeraria-jardins/src/` — React frontend
+  - `pages/admin/` — Admin panel pages
+  - `pages/client/` — Client PWA pages
+  - `components/admin/` — Admin UI components
+  - `components/client/` — Client UI components
+- `artifacts/funeraria-jardins/public/manifest.json` — PWA manifest
+- `artifacts/funeraria-jardins/public/sw.js` — Service Worker
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Dois grandes módulos isolados por prefixo de rota: `/admin` (backoffice) e `/client` (PWA)
+- Campo `peso` dos dependentes nunca exposto na área `/client` — omitido no endpoint `/cliente/:cpf`
+- Login do app cliente via CPF (sem senha) — dados salvos no localStorage
+- PIX Copia e Cola gerado dinamicamente conforme plano (R$30/40/50/100) com CNPJ 66585418000116
+- PWA com Service Worker: cache-first para assets, network-first para navegação, network-only para `/api/*`
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Painel Admin** (`/admin`): Dashboard com estatísticas, gestão completa de associados (CRUD), dependentes com campo peso para logística interna, histórico financeiro, lista de inadimplentes
+- **App do Associado PWA** (`/client`): Login por CPF, aba Financeiro (status, QR Code PIX, histórico), aba Meu Plano (benefícios dos 4 planos + dependentes sem peso), aba Suporte (contatos de emergência)
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Toda UI em Português do Brasil (pt-BR)
+- Strings estáticas em `<select>` e `<option>` para evitar quebra por plugins de tradução
+- Campo "Peso" dos dependentes: apenas para uso interno admin, nunca exibir ao associado
+- Identidade visual: Creme #F5F0E8, Verde Floresta #1B4332, Dourado #B8960C
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- O CPF no banco é armazenado sem máscara (apenas números). O endpoint `/cliente/:cpf` limpa o CPF antes de buscar.
+- Dependentes limitados a 6 por associado (validação no backend).
+- Após alterar o OpenAPI spec, sempre rodar `pnpm --filter @workspace/api-spec run codegen`.
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Planos: BRONZE (R$30), PRATA (R$40), OURO (R$50), DIAMANTE (R$100)
+- Chave PIX CNPJ: 66585418000116
+- 10 associados de teste no seed com CPFs: 12345678901, 23456789012, 34567890123, 45678901234, 56789012345, 67890123456, 78901234567, 89012345678, 90123456789, 01234567890

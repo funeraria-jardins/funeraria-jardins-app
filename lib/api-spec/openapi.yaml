@@ -3,13 +3,22 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API da Funerária Jardins
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: associados
+    description: Gestão de associados
+  - name: dependentes
+    description: Gestão de dependentes
+  - name: financeiro
+    description: Histórico financeiro
+  - name: dashboard
+    description: Resumos e estatísticas do painel admin
+
 paths:
   /healthz:
     get:
@@ -24,6 +33,305 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /associados:
+    get:
+      operationId: listAssociados
+      tags: [associados]
+      summary: Lista todos os associados
+      parameters:
+        - name: busca
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: plano
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Lista de associados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Associado"
+    post:
+      operationId: createAssociado
+      tags: [associados]
+      summary: Cria um novo associado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssociadoInput"
+      responses:
+        "201":
+          description: Associado criado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Associado"
+
+  /associados/{id}:
+    get:
+      operationId: getAssociado
+      tags: [associados]
+      summary: Retorna um associado pelo ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Associado encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Associado"
+        "404":
+          description: Associado não encontrado
+    patch:
+      operationId: updateAssociado
+      tags: [associados]
+      summary: Atualiza dados de um associado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssociadoUpdate"
+      responses:
+        "200":
+          description: Associado atualizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Associado"
+        "404":
+          description: Associado não encontrado
+    delete:
+      operationId: deleteAssociado
+      tags: [associados]
+      summary: Remove um associado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Associado removido
+        "404":
+          description: Associado não encontrado
+
+  /associados/{id}/dependentes:
+    get:
+      operationId: listDependentes
+      tags: [dependentes]
+      summary: Lista dependentes de um associado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Lista de dependentes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Dependente"
+    post:
+      operationId: createDependente
+      tags: [dependentes]
+      summary: Cria um dependente para um associado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DependenteInput"
+      responses:
+        "201":
+          description: Dependente criado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dependente"
+
+  /associados/{id}/dependentes/{depId}:
+    patch:
+      operationId: updateDependente
+      tags: [dependentes]
+      summary: Atualiza um dependente
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: depId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DependenteUpdate"
+      responses:
+        "200":
+          description: Dependente atualizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dependente"
+        "404":
+          description: Dependente não encontrado
+    delete:
+      operationId: deleteDependente
+      tags: [dependentes]
+      summary: Remove um dependente
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: depId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Dependente removido
+        "404":
+          description: Dependente não encontrado
+
+  /associados/{id}/financeiro:
+    get:
+      operationId: listFinanceiro
+      tags: [financeiro]
+      summary: Lista histórico financeiro de um associado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Histórico financeiro
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LancamentoFinanceiro"
+    post:
+      operationId: createLancamentoFinanceiro
+      tags: [financeiro]
+      summary: Cria lançamento financeiro para um associado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LancamentoFinanceiroInput"
+      responses:
+        "201":
+          description: Lançamento criado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LancamentoFinanceiro"
+
+  /dashboard/resumo:
+    get:
+      operationId: getDashboardResumo
+      tags: [dashboard]
+      summary: Resumo geral do painel admin
+      responses:
+        "200":
+          description: Resumo estatístico
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardResumo"
+
+  /dashboard/inadimplentes:
+    get:
+      operationId: listInadimplentes
+      tags: [dashboard]
+      summary: Lista associados inadimplentes
+      responses:
+        "200":
+          description: Lista de inadimplentes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Associado"
+
+  /cliente/{cpf}:
+    get:
+      operationId: getClienteByCpf
+      tags: [associados]
+      summary: Retorna associado pelo CPF (para login do cliente)
+      parameters:
+        - name: cpf
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Associado encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssociadoCliente"
+        "404":
+          description: Associado não encontrado
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +342,220 @@ components:
       required:
         - status
 
+    Associado:
+      type: object
+      required: [id, nome, cpf, status, plano, criadoEm]
+      properties:
+        id:
+          type: integer
+        nome:
+          type: string
+        cpf:
+          type: string
+        status:
+          type: string
+          description: "Ativo ou Inadimplente"
+        plano:
+          type: string
+          description: "BRONZE, PRATA, OURO ou DIAMANTE"
+        telefone:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        endereco:
+          type: ["string", "null"]
+        criadoEm:
+          type: string
+          format: date-time
+        dependentes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Dependente"
+
+    AssociadoCliente:
+      type: object
+      required: [id, nome, cpf, status, plano]
+      properties:
+        id:
+          type: integer
+        nome:
+          type: string
+        cpf:
+          type: string
+        status:
+          type: string
+        plano:
+          type: string
+        telefone:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        endereco:
+          type: ["string", "null"]
+        criadoEm:
+          type: string
+          format: date-time
+        dependentes:
+          type: array
+          items:
+            $ref: "#/components/schemas/DependenteCliente"
+
+    AssociadoInput:
+      type: object
+      required: [nome, cpf, status, plano]
+      properties:
+        nome:
+          type: string
+          minLength: 1
+        cpf:
+          type: string
+          minLength: 11
+        status:
+          type: string
+        plano:
+          type: string
+        telefone:
+          type: string
+        email:
+          type: string
+        endereco:
+          type: string
+
+    AssociadoUpdate:
+      type: object
+      properties:
+        nome:
+          type: string
+        cpf:
+          type: string
+        status:
+          type: string
+        plano:
+          type: string
+        telefone:
+          type: string
+        email:
+          type: string
+        endereco:
+          type: string
+
+    Dependente:
+      type: object
+      required: [id, associadoId, nome, parentesco, idade]
+      properties:
+        id:
+          type: integer
+        associadoId:
+          type: integer
+        nome:
+          type: string
+        parentesco:
+          type: string
+        idade:
+          type: integer
+        peso:
+          type: ["number", "null"]
+          description: "Peso em kg — uso interno/logístico do admin apenas"
+
+    DependenteCliente:
+      type: object
+      required: [id, associadoId, nome, parentesco, idade]
+      properties:
+        id:
+          type: integer
+        associadoId:
+          type: integer
+        nome:
+          type: string
+        parentesco:
+          type: string
+        idade:
+          type: integer
+
+    DependenteInput:
+      type: object
+      required: [nome, parentesco, idade]
+      properties:
+        nome:
+          type: string
+          minLength: 1
+        parentesco:
+          type: string
+        idade:
+          type: integer
+        peso:
+          type: number
+
+    DependenteUpdate:
+      type: object
+      properties:
+        nome:
+          type: string
+        parentesco:
+          type: string
+        idade:
+          type: integer
+        peso:
+          type: number
+
+    LancamentoFinanceiro:
+      type: object
+      required: [id, associadoId, descricao, valor, tipo, data]
+      properties:
+        id:
+          type: integer
+        associadoId:
+          type: integer
+        descricao:
+          type: string
+        valor:
+          type: number
+        tipo:
+          type: string
+          description: "pagamento ou debito"
+        data:
+          type: string
+          format: date-time
+        observacao:
+          type: ["string", "null"]
+
+    LancamentoFinanceiroInput:
+      type: object
+      required: [descricao, valor, tipo]
+      properties:
+        descricao:
+          type: string
+        valor:
+          type: number
+        tipo:
+          type: string
+        observacao:
+          type: string
+
+    DashboardResumo:
+      type: object
+      required: [totalAssociados, totalAtivos, totalInadimplentes, totalDependentes, porPlano]
+      properties:
+        totalAssociados:
+          type: integer
+        totalAtivos:
+          type: integer
+        totalInadimplentes:
+          type: integer
+        totalDependentes:
+          type: integer
+        porPlano:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlanoCont"
+        receitaMensalEstimada:
+          type: number
+
+    PlanoCont:
+      type: object
+      required: [plano, quantidade]
+      properties:
+        plano:
+          type: string
+        quantidade:
+          type: integer
