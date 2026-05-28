@@ -59,8 +59,8 @@ export default function Financeiro() {
                 </div>
               )}
             </div>
-            <Badge variant="outline" className="bg-secondary/10 text-secondary border-secondary/20 uppercase">
-              Plano {cliente.plano}
+            <Badge variant="outline" className="bg-secondary/10 text-secondary border-secondary/20 tracking-wide">
+              PLANO {cliente.plano}
             </Badge>
           </div>
 
