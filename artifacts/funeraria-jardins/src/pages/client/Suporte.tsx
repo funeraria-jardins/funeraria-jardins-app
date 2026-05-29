@@ -6,7 +6,16 @@ const TELEFONE = "(095) 99176-7140";
 const TELEFONE_RAW = "095991767140";
 const WHATSAPP_LINK = "https://wa.me/5595991767140";
 const ENDERECO = "Avenida Mário Homem de Melo, 2116 - Mecejana";
-const MAPS_LINK = "https://www.google.com/maps/search/?api=1&query=Avenida+M%C3%A1rio+Homem+de+Melo%2C+2116%2C+Mecejana";
+const ENDERECO_QUERY = "Avenida+M%C3%A1rio+Homem+de+Melo,2116,Mecejana,Roraima,Brasil";
+
+function abrirMapa() {
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  if (isIOS) {
+    window.location.href = `maps://maps.apple.com/?q=${ENDERECO_QUERY}`;
+  } else {
+    window.location.href = `geo:2.8329,-60.6714?q=${ENDERECO_QUERY}`;
+  }
+}
 
 export default function Suporte() {
   return (
@@ -57,7 +66,7 @@ export default function Suporte() {
           </Card>
         </a>
 
-        <a href={MAPS_LINK} target="_blank" rel="noreferrer" className="block">
+        <div className="block" onClick={abrirMapa}>
           <Card className="hover:bg-muted/50 transition-colors h-full cursor-pointer border-border">
             <CardContent className="p-4 flex flex-col items-center justify-center text-center gap-3 h-full">
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
@@ -69,7 +78,7 @@ export default function Suporte() {
               </div>
             </CardContent>
           </Card>
-        </a>
+        </div>
       </div>
 
       <Card>
