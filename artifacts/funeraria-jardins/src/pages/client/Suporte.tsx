@@ -104,6 +104,93 @@ export default function Suporte() {
         </CardContent>
       </Card>
 
+      {/* Seção de Parceiros */}
+      <div>
+        <h3 className="font-serif font-bold text-lg mb-4 text-foreground">Parceiros</h3>
+        <div className="grid grid-cols-3 gap-3">
+
+          {/* Pague Menos */}
+          <div className="bg-white rounded-xl border border-border shadow-sm flex flex-col items-center justify-center p-3 min-h-[90px] gap-2">
+            <div className="w-full h-10 flex items-center justify-center">
+              <img
+                src="/parceiros/pague-menos.png"
+                alt="Farmácia Pague Menos"
+                className="max-h-10 max-w-full object-contain"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.display = "none";
+                  (e.currentTarget.nextSibling as HTMLElement).style.display = "flex";
+                }}
+              />
+              <div
+                style={{ display: "none" }}
+                className="w-full h-10 rounded-md bg-[#009640] items-center justify-center"
+              >
+                <span className="text-white text-[9px] font-bold text-center leading-tight px-1">PAGUE MENOS</span>
+              </div>
+            </div>
+            <p className="text-[10px] text-muted-foreground text-center leading-tight">Pague Menos</p>
+          </div>
+
+          {/* Farmácia Popular */}
+          <div className="bg-white rounded-xl border border-border shadow-sm flex flex-col items-center justify-center p-3 min-h-[90px] gap-2">
+            <div className="w-full h-10 flex items-center justify-center">
+              <img
+                src="/parceiros/farmacia-popular.png"
+                alt="Farmácia Popular"
+                className="max-h-10 max-w-full object-contain"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.display = "none";
+                  (e.currentTarget.nextSibling as HTMLElement).style.display = "flex";
+                }}
+              />
+              <div
+                style={{ display: "none" }}
+                className="w-full h-10 rounded-md bg-[#006eb7] items-center justify-center"
+              >
+                <span className="text-white text-[9px] font-bold text-center leading-tight px-1">FARMÁCIA POPULAR</span>
+              </div>
+            </div>
+            <p className="text-[10px] text-muted-foreground text-center leading-tight">Farmácia Popular</p>
+          </div>
+
+          {/* Santo Remédio */}
+          <div className="bg-white rounded-xl border border-border shadow-sm flex flex-col items-center justify-center p-3 min-h-[90px] gap-2">
+            <div className="w-full h-10 flex items-center justify-center">
+              <img
+                src="/parceiros/santo-remedio.png"
+                alt="Santo Remédio"
+                className="max-h-10 max-w-full object-contain"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.display = "none";
+                  (e.currentTarget.nextSibling as HTMLElement).style.display = "flex";
+                }}
+              />
+              <div
+                style={{ display: "none" }}
+                className="w-full h-10 rounded-md bg-[#e30613] items-center justify-center"
+              >
+                <span className="text-white text-[9px] font-bold text-center leading-tight px-1">SANTO REMÉDIO</span>
+              </div>
+            </div>
+            <p className="text-[10px] text-muted-foreground text-center leading-tight">Santo Remédio</p>
+          </div>
+
+          {/* Slots vazios — linha de baixo */}
+          {[4, 5, 6].map((n) => (
+            <div
+              key={n}
+              className="bg-white rounded-xl border border-dashed border-border flex flex-col items-center justify-center p-3 min-h-[90px] gap-1 opacity-50"
+            >
+              <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center">
+                <span className="text-muted-foreground text-lg font-light">+</span>
+              </div>
+              <p className="text-[10px] text-muted-foreground text-center">Em breve</p>
+            </div>
+          ))}
+
+        </div>
+      </div>
+
       <div className="text-center pt-4 pb-8">
         <Button
           variant="outline"
