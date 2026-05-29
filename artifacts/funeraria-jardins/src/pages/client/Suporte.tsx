@@ -2,11 +2,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Phone, MessageCircle, MapPin, Clock, AlertTriangle } from "lucide-react";
 
-const TELEFONE = "(95) 99176-7140";
-const TELEFONE_RAW = "95991767140";
+const TELEFONE = "(095) 99176-7140";
+const TELEFONE_RAW = "095991767140";
 const WHATSAPP_LINK = "https://wa.me/5595991767140";
 const ENDERECO = "Avenida Mário Homem de Melo, 2116 - Mecejana";
-const MAPS_LINK = "https://maps.google.com/?q=Avenida+Mario+Homem+de+Melo+2116+Mecejana";
+const MAPS_LINK = "https://www.google.com/maps/search/?api=1&query=Avenida+M%C3%A1rio+Homem+de+Melo%2C+2116%2C+Mecejana";
 
 export default function Suporte() {
   return (
